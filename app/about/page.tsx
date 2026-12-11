@@ -56,17 +56,6 @@ export default function AboutPage() {
       />
 
       <section className="mx-auto flex max-w-6xl flex-col gap-24 px-4 py-24">
-        {/* Team photo */}
-        <Image
-          src="/images/about-team.jpg"
-          alt="Red Horse Combat Sports members in front of the red horse mural at the gym in Oklahoma City"
-          width={1600}
-          height={1000}
-          priority
-          sizes="(min-width: 1152px) 1120px, 100vw"
-          className="-mt-8 h-auto w-full rounded-(--radius-card) border object-cover"
-        />
-
         {/* Head coach */}
         <BlurFadeIn className="grid items-start gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
           <div className="flex flex-col gap-4 lg:sticky lg:top-24">
