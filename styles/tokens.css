@@ -19,6 +19,7 @@
     --palette-charcoal: #26272e;   /* raised surfaces, inputs */
     --palette-white: #f7f7f8;
     --palette-gray: #a5a7b0;       /* secondary text (AA on ink and coal) */
+    --palette-green: #4ade80;      /* light green: "Next" class tag on /schedule */
 
     /* ---- Semantic tokens ---- */
     --background: var(--palette-ink);
@@ -59,6 +60,9 @@
     --brand-foreground: #ff6b6b;
     --light: var(--brand);               /* Launch UI glow color */
     --light-foreground: var(--brand-foreground);
+
+    /* ---- Status ---- */
+    --success: var(--palette-green);
 
     /* ---- Shape ---- */
     --radius: 0.375rem;

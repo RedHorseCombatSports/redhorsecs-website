@@ -192,7 +192,7 @@ export const gallery = [
 
 const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 
-/** Weekly classes, one tab each on /schedule. Order here is the tab order. */
+/** Weekly classes, in time order. /schedule, the today view and the free-class form all read this. */
 export const classes: {
   id: string
   name: string
@@ -210,12 +210,12 @@ export const classes: {
     time: "3–4 PM",
   },
   {
-    id: "beginner",
-    name: "Beginner",
-    level: "New to kickboxing",
-    description: "Every move taught from the ground up. The best place to start.",
+    id: "conditioning",
+    name: "Conditioning",
+    level: "Everyone",
+    description: "A hard, fun hour of conditioning for every level.",
     days: weekdays,
-    time: "6–7 PM",
+    time: "4–5 PM",
   },
   {
     id: "advanced",
@@ -226,12 +226,12 @@ export const classes: {
     time: "5–6 PM",
   },
   {
-    id: "conditioning",
-    name: "Conditioning",
-    level: "Everyone",
-    description: "A hard, fun hour of conditioning for every level.",
+    id: "beginner",
+    name: "Beginner",
+    level: "New to kickboxing",
+    description: "Every move taught from the ground up. The best place to start.",
     days: weekdays,
-    time: "4–5 PM",
+    time: "6–7 PM",
   },
   {
     id: "open-training",

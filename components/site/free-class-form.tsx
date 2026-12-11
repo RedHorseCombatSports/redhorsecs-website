@@ -30,6 +30,14 @@ export function FreeClassForm() {
   const router = useRouter()
   const [status, setStatus] = React.useState<"idle" | "sending" | "error">("idle")
   const [errors, setErrors] = React.useState<Errors>({})
+  const classRef = React.useRef<HTMLSelectElement>(null)
+
+  // "Book this class" on /schedule links here as ?class=<id>: start with that class picked.
+  React.useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("class")
+    const picked = classes.find((c) => c.id === id)
+    if (picked && classRef.current) classRef.current.value = picked.name
+  }, [])
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -124,6 +132,7 @@ export function FreeClassForm() {
       <div className="grid gap-2">
         <Label htmlFor="class">Which class do you want to try?</Label>
         <select
+          ref={classRef}
           id="class"
           name="class"
           defaultValue=""
