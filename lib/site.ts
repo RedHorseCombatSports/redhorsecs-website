@@ -129,11 +129,21 @@ export const faqs = [
   },
 ]
 
-/** Photos from the "In Action" page (public/images/gallery). */
+/**
+ * Photos from the "In Action" page (public/images/gallery, max 1600px; thumbs/ holds 800px copies
+ * for the grid). 10–53 came from the WordPress site; 54–104 were added Dec 2026.
+ */
 export const gallery = [
   31, 22, 13, 50, 49, 48, 42, 43, 44, 45, 46, 47, 40, 30, 21, 12, 39, 38, 32, 33, 34, 35,
   36, 37, 29, 20, 26, 27, 25, 11, 28, 24, 23, 19, 10, 53, 15, 16, 51, 17, 52, 18, 14, 41,
-].map((n) => ({ src: `/images/gallery/${n}.jpg`, alt: `Kickboxing training at Red Horse Combat Sports, Oklahoma City (photo ${n})` }))
+  77, 59, 68, 96, 82, 62, 90, 54, 66, 58, 76, 86, 72, 61, 84, 65, 93, 98, 73, 55, 81, 89,
+  70, 56, 83, 104, 92, 57, 74, 60, 85, 63, 87, 64, 94, 88, 95, 101, 97, 99, 71, 100, 78, 79,
+  67, 69, 75, 80, 91, 102, 103,
+].map((n) => ({
+  src: `/images/gallery/${n}.jpg`,
+  thumb: `/images/gallery/thumbs/${n}.jpg`,
+  alt: `Kickboxing at Red Horse Combat Sports, Oklahoma City (photo ${n})`,
+}))
 
 const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 

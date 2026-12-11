@@ -27,12 +27,12 @@ export function Gallery() {
               aria-label={`Open photo ${i + 1} of ${gallery.length}`}
             >
               <Image
-                src={g.src}
+                src={g.thumb}
                 alt={g.alt}
                 width={400}
                 height={240}
                 loading={i < 8 ? "eager" : "lazy"}
-                className="aspect-[5/3] h-auto w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                className="aspect-[5/3] h-auto w-full object-cover object-[50%_30%] transition-transform duration-300 group-hover:scale-105"
               />
             </button>
           </li>

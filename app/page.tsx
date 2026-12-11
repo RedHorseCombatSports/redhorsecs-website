@@ -211,7 +211,7 @@ export default function HomePage() {
           {gallery.slice(0, 12).map((g) => (
             <Image
               key={g.src}
-              src={g.src}
+              src={g.thumb}
               alt={g.alt}
               width={382}
               height={222}

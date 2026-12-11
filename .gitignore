@@ -43,3 +43,6 @@ next-env.d.ts
 
 # netlify
 .netlify
+
+# Original photo drops (full-size, with location data); processed copies live in public/images/gallery
+/2016 gym pics/
