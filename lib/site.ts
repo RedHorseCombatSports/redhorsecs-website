@@ -91,7 +91,7 @@ export const learnings = [
 
 /**
  * About page coaches. Bio text is Cody's own (Dec 2026). Headshots are 600px squares in
- * public/images/coaches/, cropped from gallery photos 28, 52 and 93; swap in real headshots when they arrive.
+ * public/images/coaches/, cropped from gallery photos 28 (Cody), 76 (Riley) and 93 (Zahkey); swap in real headshots when they arrive.
  */
 export const coaches: {
   name: string
@@ -111,7 +111,18 @@ export const coaches: {
     ],
   },
   { name: "Riley Stanford", role: "Student coach", photo: "/images/coaches/riley-stanford.jpg" },
-  { name: "Zahkey Briggs", role: "Student coach", photo: "/images/coaches/zahkey-briggs.jpg" },
+  {
+    name: "Zahkey Briggs",
+    role: "Student coach",
+    photo: "/images/coaches/zahkey-briggs.jpg",
+    // Zahkey's own words, first person (Dec 2026).
+    bio: [
+      "I’m a dedicated martial artist with a passion for MMA, technical development, and pushing personal limits. Specializing in striking, movement, timing, and fight fundamentals, I believe effective learning is built through discipline, consistency, adaptability, and attention to detail.",
+      "My approach to coaching focuses on developing well-rounded fighters by building strong fundamentals, sharpening technique, improving fight IQ, and developing the confidence to perform under pressure.",
+      "I believe every fighter has potential, regardless of experience. My goal is to help athletes discover their strengths, overcome their weaknesses, and become better versions of themselves both inside and outside the gym.",
+      "Train with purpose. Fight with intelligence. Never stop improving.",
+    ],
+  },
 ]
 
 /** Cody's coaching philosophy, pulled from his bio for the About page. */

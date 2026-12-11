@@ -96,13 +96,20 @@ export default function AboutPage() {
             title="Student coaches"
             description="Red Horse members who help coach classes alongside Cody."
           />
-          <ul className="grid max-w-4xl gap-6 sm:grid-cols-2">
+          <ul className="flex flex-col gap-12">
             {students.map((c) => (
-              <li key={c.name} className="flex flex-col gap-4">
-                <Headshot coach={c} />
-                <div className="flex flex-col gap-1">
-                  <h3 className="font-heading text-2xl font-bold uppercase">{c.name}</h3>
-                  <p className="text-muted-foreground">{c.role}</p>
+              <li key={c.name} className="grid items-start gap-6 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] sm:gap-10">
+                <Headshot coach={c} className="max-w-xs" />
+                <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-1">
+                    <h3 className="font-heading text-3xl font-bold uppercase">{c.name}</h3>
+                    <p className="font-heading text-sm font-bold tracking-[0.04em] text-brand uppercase">{c.role}</p>
+                  </div>
+                  {c.bio?.map((p) => (
+                    <p key={p.slice(0, 24)} className="max-w-[68ch] text-lg text-muted-foreground">
+                      {p}
+                    </p>
+                  ))}
                 </div>
               </li>
             ))}
