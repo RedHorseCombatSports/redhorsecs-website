@@ -11,6 +11,7 @@ const pages = [
   { path: "/pricing/", priority: 0.8 },
   { path: "/faq/", priority: 0.6 },
   { path: "/location/", priority: 0.7 },
+  { path: "/about/", priority: 0.6 },
   { path: "/why-red-horse/", priority: 0.5 },
   { path: "/in-action/", priority: 0.4 },
 ]

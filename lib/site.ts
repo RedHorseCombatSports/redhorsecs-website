@@ -58,6 +58,7 @@ export const nav = [
   { href: "/", label: "Home" },
   { href: "/schedule/", label: "Schedule" },
   { href: "/pricing/", label: "Pricing" },
+  { href: "/about/", label: "About" },
   { href: "/location/", label: "Visit" },
 ]
 
@@ -67,6 +68,7 @@ export const footerNav = [
   { href: "/schedule/", label: "Schedule" },
   { href: "/pricing/", label: "Pricing" },
   { href: "/faq/", label: "FAQ" },
+  { href: "/about/", label: "About" },
   { href: "/why-red-horse/", label: "Why Red Horse" },
   { href: "/in-action/", label: "In Action" },
   { href: "/location/", label: "Visit" },
@@ -85,6 +87,38 @@ export const learnings = [
   "Ways to build strength, endurance, and overall conditioning",
   "Techniques to increase flexibility and prevent injury",
   "Mental focus, discipline, and confidence inside and outside the gym",
+]
+
+/**
+ * About page coaches. Bio text is Cody's own (Dec 2026). To add a headshot, put the photo in
+ * public/images/coaches/ and set `photo` to its path (square crop, at least 600px).
+ */
+export const coaches: {
+  name: string
+  role: string
+  photo?: string
+  bio?: string[]
+}[] = [
+  {
+    name: "Cody Brewer",
+    role: "Head coach and founder",
+    bio: [
+      "Cody Brewer’s journey in martial arts began in 1991 at just 14 years old, when a local gym opened near his house and sparked a lifelong commitment to the mats. Over the past three-plus decades, he has tested himself across multiple disciplines, competing in kickboxing, Brazilian Jiu-Jitsu, and mixed martial arts.",
+      "Since 2019, Cody has channeled that decades-long experience into coaching. Recognizing the need for a dedicated striking gym in the area, he opened Red Horse Combat Sports to give the community a place focused on technical striking, conditioning, and grappling fundamentals.",
+      "Inside the gym, Cody has built an all-inclusive, ego-free environment where anyone willing to put in the work belongs. Whether he is coaching kids, first-time beginners looking to get in shape, or active professional fighters, his core philosophy remains the same: master proper fundamentals, build relentless conditioning, develop real confidence, and learn to embrace the process.",
+      "A proud husband and father of three living in Oklahoma City, Cody’s greatest reward as a coach is watching students grow on the mats: seeing the lightbulb go off as they start to trust the work and understand the process for themselves.",
+    ],
+  },
+  { name: "Riley Stanford", role: "Student coach" },
+  { name: "Zahkey Briggs", role: "Student coach" },
+]
+
+/** Cody's coaching philosophy, pulled from his bio for the About page. */
+export const philosophy = [
+  { title: "Master the fundamentals", description: "Proper technique first, for kids, beginners and pros alike." },
+  { title: "Build relentless conditioning", description: "Fitness that holds up in every round." },
+  { title: "Develop real confidence", description: "Earned on the mats, one class at a time." },
+  { title: "Embrace the process", description: "Trust the work and watch it add up." },
 ]
 
 export const difference = [
