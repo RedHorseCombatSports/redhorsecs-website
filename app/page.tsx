@@ -129,7 +129,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/why-red-horse/"
-              className="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-(--radius-button) border border-foreground/25 px-4 font-heading text-sm font-bold tracking-[0.04em] text-brand uppercase transition-colors hover:border-brand hover:text-destructive"
+              className="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-(--radius-button) border border-brand px-4 font-heading text-sm font-bold tracking-[0.04em] text-brand uppercase transition-colors hover:bg-brand/10"
             >
               Why train with Red Horse <ArrowRightIcon className="size-3.5" />
             </Link>
@@ -146,15 +146,16 @@ export default function HomePage() {
 
       {/* ---------- Built for real progress ---------- */}
       <section className="border-b bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-12 px-4 py-24">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-12 px-4 py-24">
           <h2 className="text-center text-4xl leading-none font-bold sm:text-5xl">Built for real progress</h2>
           <div className="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {difference.map((d, i) => {
               const Icon = differenceIcons[i]
               return (
-                <div key={d.title} className="flex min-h-40 flex-col gap-3 rounded-(--radius-card) border bg-card p-6">
+                <div key={d.title} className="@container flex min-h-40 flex-col gap-3 rounded-(--radius-card) border bg-card p-6">
                   <Icon className="size-6 text-brand" aria-hidden="true" />
-                  <h3 className="text-xl leading-8 font-bold whitespace-nowrap xl:text-2xl">{d.title}</h3>
+                  {/* Font scales with the card width so each heading stays on one line inside its box. */}
+                  <h3 className="text-[min(1.5rem,8.5cqi)] leading-8 font-bold whitespace-nowrap">{d.title}</h3>
                   <p className="text-sm text-muted-foreground">{d.description}</p>
                 </div>
               )
