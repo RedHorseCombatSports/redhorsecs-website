@@ -90,8 +90,8 @@ export const learnings = [
 ]
 
 /**
- * About page coaches. Bio text is Cody's own (Dec 2026). To add a headshot, put the photo in
- * public/images/coaches/ and set `photo` to its path (square crop, at least 600px).
+ * About page coaches. Bio text is Cody's own (Dec 2026). Headshots are 600px squares in
+ * public/images/coaches/, cropped from gallery photos 28, 52 and 93; swap in real headshots when they arrive.
  */
 export const coaches: {
   name: string
@@ -102,6 +102,7 @@ export const coaches: {
   {
     name: "Cody Brewer",
     role: "Head coach and founder",
+    photo: "/images/coaches/cody-brewer.jpg",
     bio: [
       "Cody Brewer’s journey in martial arts began in 1991 at just 14 years old, when a local gym opened near his house and sparked a lifelong commitment to the mats. Over the past three-plus decades, he has tested himself across multiple disciplines, competing in kickboxing, Brazilian Jiu-Jitsu, and mixed martial arts.",
       "Since 2019, Cody has channeled that decades-long experience into coaching. Recognizing the need for a dedicated striking gym in the area, he opened Red Horse Combat Sports to give the community a place focused on technical striking, conditioning, and grappling fundamentals.",
@@ -109,8 +110,8 @@ export const coaches: {
       "A proud husband and father of three living in Oklahoma City, Cody’s greatest reward as a coach is watching students grow on the mats: seeing the lightbulb go off as they start to trust the work and understand the process for themselves.",
     ],
   },
-  { name: "Riley Stanford", role: "Student coach" },
-  { name: "Zahkey Briggs", role: "Student coach" },
+  { name: "Riley Stanford", role: "Student coach", photo: "/images/coaches/riley-stanford.jpg" },
+  { name: "Zahkey Briggs", role: "Student coach", photo: "/images/coaches/zahkey-briggs.jpg" },
 ]
 
 /** Cody's coaching philosophy, pulled from his bio for the About page. */
@@ -165,13 +166,13 @@ export const faqs = [
 
 /**
  * Photos from the "In Action" page (public/images/gallery, max 1600px; thumbs/ holds 800px copies
- * for the grid). 10–53 came from the WordPress site; 54–104 were added Dec 2026.
+ * for the grid). 10–53 came from the WordPress site; 54–104 were added Dec 2026 (101 removed).
  */
 export const gallery = [
   31, 22, 13, 50, 49, 48, 42, 43, 44, 45, 46, 47, 40, 30, 21, 12, 39, 38, 32, 33, 34, 35,
   36, 37, 29, 20, 26, 27, 25, 11, 28, 24, 23, 19, 10, 53, 15, 16, 51, 17, 52, 18, 14, 41,
   77, 59, 68, 96, 82, 62, 90, 54, 66, 58, 76, 86, 72, 61, 84, 65, 93, 98, 73, 55, 81, 89,
-  70, 56, 83, 104, 92, 57, 74, 60, 85, 63, 87, 64, 94, 88, 95, 101, 97, 99, 71, 100, 78, 79,
+  70, 56, 83, 104, 92, 57, 74, 60, 85, 63, 87, 64, 94, 88, 95, 97, 99, 71, 100, 78, 79,
   67, 69, 75, 80, 91, 102, 103,
 ].map((n) => ({
   src: `/images/gallery/${n}.jpg`,
