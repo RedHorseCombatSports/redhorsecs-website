@@ -135,8 +135,8 @@ export default function HomePage() {
             </Link>
           </div>
           <Image
-            src="/images/why-1.jpg"
-            alt="Beginner kickboxing class working heavy bags at Red Horse Combat Sports, Oklahoma City"
+            src="/images/home-beginners.jpg"
+            alt="Kickboxing class working pads and battle ropes at Red Horse Combat Sports, Oklahoma City"
             width={726}
             height={480}
             className="h-auto w-full min-w-0 flex-[1_1_420px] rounded-(--radius-card) border object-cover"

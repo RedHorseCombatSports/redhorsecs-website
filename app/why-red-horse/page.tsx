@@ -26,8 +26,8 @@ export default function WhyPage() {
         {/* What we offer */}
         <BlurFadeIn className="grid items-center gap-12 lg:grid-cols-2">
           <Image
-            src="/images/why-3.jpg"
-            alt="Members training together at Red Horse Combat Sports, Oklahoma City"
+            src="/images/why-offer.jpg"
+            alt="A Red Horse Combat Sports fighter throwing a jab during a cage fight"
             width={726}
             height={480}
             className="h-auto w-full rounded-(--radius-card) border"
@@ -59,8 +59,8 @@ export default function WhyPage() {
             </ul>
           </div>
           <Image
-            src="/images/why-1.jpg"
-            alt="Kickboxing class working heavy bags at Red Horse Combat Sports, Oklahoma City"
+            src="/images/why-learn.jpg"
+            alt="A fighter throwing a kick during a cage fight"
             width={726}
             height={480}
             className="h-auto w-full rounded-(--radius-card) border lg:order-2"
@@ -70,8 +70,8 @@ export default function WhyPage() {
         {/* The Red Horse difference */}
         <BlurFadeIn className="grid items-center gap-12 lg:grid-cols-2">
           <Image
-            src="/images/why-2.jpg"
-            alt="Coach working with a student at Red Horse Combat Sports, Oklahoma City"
+            src="/images/why-difference.jpg"
+            alt="A Red Horse Combat Sports fighter celebrating a win in the cage"
             width={726}
             height={480}
             className="h-auto w-full rounded-(--radius-card) border"
