@@ -27,7 +27,7 @@ export function SiteHeader() {
     const h = href.replace(/\/$/, "")
     return h === "" ? pathname === "/" : pathname.startsWith(h)
   }
-  const mobileNav = [nav[0], ...footerNav]
+  const mobileNav = [{ href: "/", label: "Home" }, ...footerNav]
   const showStickyBar = !noStickyBar.some((p) => pathname.startsWith(p))
 
   return (
@@ -40,8 +40,8 @@ export function SiteHeader() {
             <Image src="/images/logo-nav.png" alt="" width={57} height={40} priority className="hidden h-10 w-auto md:block" />
           </Link>
 
-          <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-1 lg:flex">
-            {nav.slice(1).map((item) => (
+          <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex">
+            {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

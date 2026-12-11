@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import { ChevronDownIcon } from "lucide-react"
 
 import { coaches, philosophy, site } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -23,9 +24,9 @@ function Headshot({ coach, className }: { coach: Coach; className?: string }) {
     .map((w) => w[0])
     .join("")
   return (
-    <div className={cn("relative aspect-square overflow-hidden rounded-(--radius-card) border bg-card", className)}>
+    <div className={cn("relative aspect-[4/5] overflow-hidden rounded-(--radius-card) border bg-card", className)}>
       {coach.photo ? (
-        <Image src={coach.photo} alt={`${coach.name}, ${coach.role.toLowerCase()} at Red Horse Combat Sports`} fill className="object-cover" sizes="(min-width: 1024px) 400px, 90vw" />
+        <Image src={coach.photo} alt={`${coach.name}, ${coach.role.toLowerCase()} at Red Horse Combat Sports`} fill className="object-cover" sizes="(min-width: 640px) 384px, 90vw" />
       ) : (
         <div
           aria-hidden="true"
@@ -35,6 +36,35 @@ function Headshot({ coach, className }: { coach: Coach; className?: string }) {
         </div>
       )}
     </div>
+  )
+}
+
+function CoachName({ coach, as: Tag }: { coach: Coach; as: "h2" | "h3" }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <Tag className="font-heading text-4xl leading-none font-bold uppercase sm:text-5xl">{coach.name}</Tag>
+      <p className="font-heading text-sm font-bold tracking-[0.04em] text-brand uppercase">{coach.role}</p>
+    </div>
+  )
+}
+
+/** Collapsible bio. Uses <details> so the text stays in the page for search engines. Hidden until a bio exists. */
+function Bio({ coach }: { coach: Coach }) {
+  if (!coach.bio?.length) return null
+  return (
+    <details className="group w-full border-y text-left">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 font-heading text-lg font-bold tracking-[0.04em] uppercase transition-colors hover:text-brand [&::-webkit-details-marker]:hidden">
+        Bio
+        <ChevronDownIcon className="size-5 shrink-0 text-brand transition-transform group-open:rotate-180" aria-hidden="true" />
+      </summary>
+      <div className="flex flex-col gap-4 pb-6">
+        {coach.bio.map((p) => (
+          <p key={p.slice(0, 24)} className="text-lg text-muted-foreground">
+            {p}
+          </p>
+        ))}
+      </div>
+    </details>
   )
 }
 
@@ -56,22 +86,22 @@ export default function AboutPage() {
       />
 
       <section className="mx-auto flex max-w-6xl flex-col gap-24 px-4 py-24">
-        {/* Head coach */}
-        <BlurFadeIn className="grid items-start gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
-          <div className="flex flex-col gap-4 lg:sticky lg:top-24">
-            <Headshot coach={head} className="max-w-md" />
-          </div>
-          <div className="flex flex-col gap-6">
-            <div className="flex flex-col gap-2">
-              <p className="font-heading text-sm font-bold tracking-[0.04em] text-brand uppercase">{head.role}</p>
-              <h2 className="text-4xl leading-none font-bold sm:text-5xl">{head.name}</h2>
+        {/* Head coach, centered on top */}
+        <BlurFadeIn className="mx-auto flex w-full max-w-2xl flex-col items-center gap-6 text-center">
+          <Headshot coach={head} className="w-full max-w-sm" />
+          <CoachName coach={head} as="h2" />
+          <Bio coach={head} />
+        </BlurFadeIn>
+
+        {/* Student coaches, side by side */}
+        <BlurFadeIn className="grid gap-16 sm:grid-cols-2 sm:gap-10 lg:gap-16">
+          {students.map((c) => (
+            <div key={c.name} className="flex flex-col items-center gap-6 text-center">
+              <Headshot coach={c} className="w-full max-w-xs" />
+              <CoachName coach={c} as="h3" />
+              <Bio coach={c} />
             </div>
-            {head.bio?.map((p) => (
-              <p key={p.slice(0, 24)} className="max-w-[68ch] text-lg text-muted-foreground">
-                {p}
-              </p>
-            ))}
-          </div>
+          ))}
         </BlurFadeIn>
 
         {/* Philosophy */}
@@ -88,32 +118,6 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
-        </BlurFadeIn>
-
-        {/* Student coaches */}
-        <BlurFadeIn className="flex flex-col gap-10">
-          <SectionHeading
-            title="Student coaches"
-            description="Red Horse members who help coach classes alongside Cody."
-          />
-          <ul className="flex flex-col gap-12">
-            {students.map((c) => (
-              <li key={c.name} className="grid items-start gap-6 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] sm:gap-10">
-                <Headshot coach={c} className="max-w-xs" />
-                <div className="flex flex-col gap-4">
-                  <div className="flex flex-col gap-1">
-                    <h3 className="font-heading text-3xl font-bold uppercase">{c.name}</h3>
-                    <p className="font-heading text-sm font-bold tracking-[0.04em] text-brand uppercase">{c.role}</p>
-                  </div>
-                  {c.bio?.map((p) => (
-                    <p key={p.slice(0, 24)} className="max-w-[68ch] text-lg text-muted-foreground">
-                      {p}
-                    </p>
-                  ))}
-                </div>
-              </li>
-            ))}
-          </ul>
         </BlurFadeIn>
       </section>
 

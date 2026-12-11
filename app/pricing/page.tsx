@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { CheckIcon } from "lucide-react"
 
-import { pricing, site } from "@/lib/site"
+import { pricing } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { PageHero } from "@/components/site/page-hero"
@@ -29,8 +29,6 @@ const plans = [
     price: `$${pricing.monthly}`,
     unit: "/ month",
     points: ["Best value at 2+ classes a week", "Billed monthly", "Coached every round"],
-    href: "/free-class/",
-    label: "Start with a free class",
     featured: true,
   },
   {
@@ -38,8 +36,6 @@ const plans = [
     price: `$${pricing.kidsMonthly}`,
     unit: "/ month",
     points: ["For kids and teens", "Youth class Mon–Fri 3–4 PM", "Billed monthly"],
-    href: "/free-class/",
-    label: "Start with a free class",
     featured: false,
   },
   {
@@ -47,8 +43,6 @@ const plans = [
     price: `$${pricing.dropIn}`,
     unit: "/ class",
     points: ["Pay as you go", "Any class on the schedule", "Good for busy weeks"],
-    href: "/free-class/",
-    label: "Start with a free class",
     featured: false,
   },
 ]
@@ -86,24 +80,17 @@ export default function PricingPage() {
                   </li>
                 ))}
               </ul>
-              <Button
-                asChild
-                size="lg"
-                variant={p.featured || p.price === "Free" ? "default" : "outline"}
-                className="h-12 font-heading text-base tracking-wide uppercase"
-              >
-                <Link href={p.href}>{p.label}</Link>
-              </Button>
+              {p.label && (
+                <Button asChild size="lg" className="h-12 font-heading text-base tracking-wide uppercase">
+                  <Link href={p.href}>{p.label}</Link>
+                </Button>
+              )}
             </div>
           ))}
         </div>
         <p className="max-w-3xl text-lg text-muted-foreground">
           Training twice a week at drop-in rates runs about ${twiceAWeek} a month, so the membership pays for itself
-          fast. Want private training? Call{" "}
-          <a href={site.phoneHref} className="font-medium text-brand underline-offset-4 hover:underline">
-            {site.phone}
-          </a>{" "}
-          and we’ll set it up.
+          fast.
         </p>
       </section>
       <CallToAction />

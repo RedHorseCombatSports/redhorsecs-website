@@ -73,7 +73,7 @@ export default function HomePage() {
               />
             </div>
             <p className="text-lg text-muted-foreground sm:text-xl">
-              Combat sports and kickboxing in Oklahoma City. Beginner-friendly classes. No experience needed.{" "}
+              Kickboxing and combat sports in Oklahoma City. Beginner-friendly classes. No experience needed.{" "}
               <strong className="font-semibold text-foreground">Your first class is free.</strong>
             </p>
             <div className="flex flex-wrap gap-3">
@@ -129,7 +129,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/why-red-horse/"
-              className="inline-flex min-h-11 w-fit items-center gap-1.5 font-heading text-sm font-bold tracking-[0.04em] text-brand uppercase hover:text-destructive"
+              className="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-(--radius-button) border border-foreground/25 px-4 font-heading text-sm font-bold tracking-[0.04em] text-brand uppercase transition-colors hover:border-brand hover:text-destructive"
             >
               Why train with Red Horse <ArrowRightIcon className="size-3.5" />
             </Link>
@@ -152,17 +152,14 @@ export default function HomePage() {
             {difference.map((d, i) => {
               const Icon = differenceIcons[i]
               return (
-                <div key={d.title} className="flex min-h-40 flex-col gap-3 rounded-(--radius-card) border bg-card p-8">
+                <div key={d.title} className="flex min-h-40 flex-col gap-3 rounded-(--radius-card) border bg-card p-6">
                   <Icon className="size-6 text-brand" aria-hidden="true" />
-                  <h3 className="text-2xl leading-8 font-bold">{d.title}</h3>
+                  <h3 className="text-xl leading-8 font-bold whitespace-nowrap xl:text-2xl">{d.title}</h3>
                   <p className="text-sm text-muted-foreground">{d.description}</p>
                 </div>
               )
             })}
           </div>
-          <p className="font-heading text-[22px] font-bold tracking-[0.03em] uppercase">
-            Your first class is <span className="text-brand">on us</span>
-          </p>
         </div>
       </section>
 

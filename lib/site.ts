@@ -53,11 +53,10 @@ export const pricing = {
   kidsMonthly: 50,
 }
 
-/** Header nav (labels 10 chars max). The "Free class" button sits beside it. */
+/** Header nav, right-aligned beside the "Free class" button. The logo also links home. */
 export const nav = [
   { href: "/", label: "Home" },
-  { href: "/schedule/", label: "Schedule" },
-  { href: "/pricing/", label: "Pricing" },
+  { href: "/schedule/", label: "Class Schedule" },
   { href: "/about/", label: "About" },
   { href: "/location/", label: "Visit" },
 ]
@@ -134,7 +133,7 @@ export const philosophy = [
 ]
 
 export const difference = [
-  { title: "Oklahoma’s only", description: "Kickboxing-focused gym in the state." },
+  { title: "A belt system", description: "To measure your progress." },
   { title: "Intimate classes", description: "Small class sizes, so coaches see every rep." },
   { title: "Superior conditioning", description: "A training focus that builds real fitness." },
   { title: "World-class coaching", description: "Experience from the gym to the cage." },
